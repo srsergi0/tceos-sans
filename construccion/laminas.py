@@ -37,11 +37,11 @@ def css_base(tema):
 html,body{{margin:0;background:var(--fondo)}}
 body{{width:{ANCHO}px;font-family:"TCEOS Sans","Helvetica Neue",Arial,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}}
 .lam{{width:{ANCHO}px;position:relative;overflow:hidden;background:var(--fondo);padding:56px {MARGEN}px 64px}}
-.cabe{{display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:500;color:var(--apagado);
+.cabe{{display:flex;justify-content:space-between;align-items:baseline;font-size:36px;font-weight:500;color:var(--apagado);
       border-top:3px solid var(--tinta);padding-top:18px;margin-bottom:44px;letter-spacing:.01em}}
 .cabe b{{font-weight:600;color:var(--tinta)}}
 .nw{{white-space:nowrap}}
-.pie{{font-size:28px;color:var(--apagado);margin-top:40px;line-height:1.35}}
+.pie{{font-size:34px;color:var(--apagado);margin-top:40px;line-height:1.35}}
 """
 
 
@@ -191,7 +191,7 @@ def lamina_pesos(tema):
     filas = ''.join(
         f'<div style="display:flex;align-items:center;gap:40px;padding:38px 0;border-top:2px solid var(--linea)">'
         f'<div style="flex:0 0 250px;line-height:1.1"><div style="font-size:52px;font-weight:{p}">{p}</div>'
-        f'<div style="font-size:30px;color:var(--apagado);margin-top:6px">{nombre}</div></div>'
+        f'<div style="font-size:36px;color:var(--apagado);margin-top:6px">{nombre}</div></div>'
         f'<div class="nw grupo" style="font-weight:{p};line-height:1">{frase}</div></div>'
         for p, nombre in ((400, 'Regular'), (500, 'Medium'), (600, 'SemiBold')))
     guion = ("Promise.all([400,500,600].map(function(p){return document.fonts.load(p+' 100px \"TCEOS Sans\"')}))"
@@ -243,10 +243,10 @@ def lamina_uso(tema):
         ('Titular · 600', '<div class="nw" id="u1" style="font-weight:600;line-height:1;display:inline-block">Probar sin prisa</div>'),
         ('Subtítulo · 500 · 56 px', '<div style="font-size:56px;font-weight:500;line-height:1.1">Una sola familia, en tres pesos.</div>'),
         ('Párrafo · 400 · 32 px', '<div style="font-size:32px;line-height:1.45;max-width:960px">Para leer en pantalla, la misma letra sirve en titulares, menús y párrafos largos, sin cambiar de familia.</div>'),
-        ('Texto pequeño · 400 · 24 px', '<div style="font-size:24px;line-height:1.5;color:var(--apagado)">El mismo diseño a 24 px. La altura de x es 0,528 em.</div>'),
+        ('Texto pequeño · 400 · 30 px', '<div style="font-size:30px;line-height:1.5;color:var(--apagado)">El mismo diseño a 30 px. La altura de x es 0,528 em.</div>'),
     ]
     bloques = ''.join(
-        f'<div style="padding:34px 0 36px;border-top:2px solid var(--linea)"><div style="font-size:28px;color:var(--apagado);margin-bottom:18px">{t}</div>{m}</div>'
+        f'<div style="padding:34px 0 36px;border-top:2px solid var(--linea)"><div style="font-size:34px;color:var(--apagado);margin-bottom:18px">{t}</div>{m}</div>'
         for t, m in muestras)
     guion = ("document.fonts.load('600 100px \"TCEOS Sans\"').then(function(){var e=document.getElementById('u1');"
              "e.style.fontSize='100px';var s=100*" + str(UTIL) + "/e.getBoundingClientRect().width;e.style.fontSize=s+'px';});")
