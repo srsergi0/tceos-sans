@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCEOS Sans, muestra</title>
+<link rel="stylesheet" href="../tceos-sans.css">
+<style>
+:root{--bg:#f4f3ee;--ink:#1a1b1e;--sub:#5b5d63;--acc:#1f3fe0;--raya:#c9c7bf}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--ink:#e8e5dc;--sub:#a4a39c;--acc:#86bdff;--raya:#3a3d44}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"TCEOS Sans","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:64px clamp(20px,5vw,72px)}
+h1{font-weight:600;font-size:clamp(64px,13vw,168px);line-height:1;letter-spacing:-.02em;margin:0}
+.lead{font-size:clamp(20px,2.6vw,30px);line-height:1.3;margin:24px 0 0;color:var(--sub)}
+h2{font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:72px 0 20px;padding-top:16px;border-top:1px solid var(--raya)}
+.peso{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:baseline;gap:24px;border-bottom:1px solid var(--raya);padding:18px 0}
+.peso p{margin:0;font-size:clamp(26px,4vw,50px);line-height:1.15}
+.peso span{color:var(--sub);font-size:15px;text-align:right}
+.g400{font-weight:400}.g500{font-weight:500}.g600{font-weight:600}
+.glifos{font-size:clamp(22px,3.2vw,38px);line-height:1.5;margin:0;word-break:break-word}
+.glifos b{font-weight:500;color:var(--acc)}
+.nota{color:var(--sub);font-size:17px;max-width:62ch}
+footer{margin-top:72px;color:var(--sub);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<main>
+  <h1>TCEOS Sans</h1>
+  <p class="lead">La tipografía de TCEOS LABS, en tres pesos: 400, 500 y 600.</p>
+
+  <h2>Pesos</h2>
+  <div class="peso"><p class="g400">Una letra se dibuja con la línea de su centro.</p><span>400 · Regular</span></div>
+  <div class="peso"><p class="g500">Ñandú, canción, pingüino y ¿qué tal?</p><span>500 · Medium</span></div>
+  <div class="peso"><p class="g600">Ñandú, canción, pingüino y ¿qué tal?</p><span>600 · SemiBold</span></div>
+
+  <h2>Glifos</h2>
+  <p class="glifos g400">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br><b>ÁÉÍÓÚÜ áéíóúü ÀÈÌÒÙ àèìòù Ç ç</b><br>0123456789 &amp; @ # % ¡ ¿ ? ! ( ) [ ] { } “ ” ‘ ’ – — … € ª º ° «»</p>
+
+  <h2>Uso</h2>
+  <p class="nota">Carga los pesos con <code>tceos-sans.css</code> y usa <code>font-family: "TCEOS Sans", sans-serif;</code>. Los pesos 400, 500 y 600 están en <code>woff2/</code>; el 600 también sirve para 700 con <code>font-weight: 700</code>.</p>
+
+  <footer><span>TCEOS LABS</span><span>Muestra sin licencia definida: ver README</span></footer>
+</main>
+</body>
+</html>
