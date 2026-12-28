@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="imagenes/cabecera-oscuro.png">
-    <img src="imagenes/cabecera-claro.png" alt="TCEOS Sans, con el subtítulo Tipografía de TCEOS LABS · 400, 500 y 600" width="720">
+    <img src="imagenes/cabecera-claro.png" alt="Cartel de TCEOS Sans: TCEOS en negro y Sans en azul, con el subtítulo Tipografía de TCEOS LABS y los pesos 400, 500 y 600" width="100%">
   </picture>
 </p>
 
@@ -11,12 +11,21 @@
 
 ---
 
+## Cómo se dibuja
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/idea-oscuro.png">
+    <img src="imagenes/idea-claro.png" alt="La letra S con su línea central discontinua y los contornos de los pesos 400, 500 y 600 alrededor: el peso engorda la letra a ambos lados de la línea" width="720">
+  </picture>
+</p>
+
 ## Pesos
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="imagenes/pesos-oscuro.png">
-    <img src="imagenes/pesos-claro.png" alt="Muestra de los pesos 400, 500 y 600 de TCEOS Sans" width="720">
+    <img src="imagenes/pesos-claro.png" alt="La frase Preferimos probarlo en TCEOS Sans, en una fila por cada peso: 400 Regular, 500 Medium y 600 SemiBold, todas al mismo tamaño" width="720">
   </picture>
 </p>
 
@@ -25,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="imagenes/glifos-oscuro.png">
-    <img src="imagenes/glifos-claro.png" alt="Mayúsculas, minúsculas, ñ, cifras, vocales acentuadas, ü, ç, comillas, guiones y el signo de euro en TCEOS Sans" width="720">
+    <img src="imagenes/glifos-claro.png" alt="Las letras Ag en TCEOS Sans con las líneas de altura de mayúscula (712), altura de x (528) y línea base (0), y debajo la rejilla de mayúsculas, minúsculas, ñ, cifras, vocales acentuadas, ü, ç, signos de puntuación y el euro" width="720">
   </picture>
 </p>
 
@@ -44,6 +53,15 @@ Cubre el alfabeto latino básico, las vocales con acento agudo, grave y diéresi
 | Kerning | Sí, en la tabla GPOS (función `kern`) |
 | Formatos | WOFF2 y TTF |
 
+## Uso
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/uso-oscuro.png">
+    <img src="imagenes/uso-claro.png" alt="La fuente en cuatro tamaños: un titular en 600, un subtítulo en 500 de 56 px, un párrafo en 400 de 32 px y un texto pequeño de 24 px" width="720">
+  </picture>
+</p>
+
 ## Uso en la web
 
 La web de TCEOS LABS usa esta fuente en su texto principal:
@@ -51,7 +69,7 @@ La web de TCEOS LABS usa esta fuente en su texto principal:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="imagenes/web-oscuro.png">
-    <img src="imagenes/web-claro.png" alt="Portada de tceoslabs.com con TCEOS Sans en el titular" width="720">
+    <img src="imagenes/web-claro.png" alt="Portada de tceoslabs.com: el titular Preferimos probarlo a quedarnos con la duda, en TCEOS Sans, junto al dibujo en ASCII" width="720">
   </picture>
 </p>
 
@@ -94,6 +112,12 @@ python3 construccion/fuente.py
 ```
 
 Los TTF de `ttf/` son los mismos contornos guardados en formato TTF. Se generaron a partir de los WOFF2, sin cambiar las formas.
+
+`construccion/laminas.py` genera las imágenes de `imagenes/` (claro y oscuro) con los datos de `fuente.py` y la fuente de `woff2/`. Enmarca las capturas de `capturas/`. Necesita Chrome o Chromium; si no lo encuentra, define `CHROME` con su ruta.
+
+```bash
+python3 construccion/laminas.py
+```
 
 ## Origen
 
