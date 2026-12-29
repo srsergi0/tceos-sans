@@ -1,5 +1,5 @@
 # TCEOS Sans: cada letra se define por la línea central de sus trazos; el grosor lo pone el peso.
-# Uso: python3 fuente.py   ->  ../woff2/*.woff2     (necesita fonttools, brotli y scipy)
+# Uso: python3 fuente.py   ->  ../woff2/*.woff2 y ../ttf/*.ttf     (necesita fonttools, brotli y scipy)
 import math, os
 from scipy.optimize import brentq
 from fontTools.fontBuilder import FontBuilder
@@ -277,11 +277,17 @@ def construye(peso):
         gl[n] = g; met[n] = (round(ancho), 0)
     fb.setupCharacterMap({codigo(n): n for n in f if codigo(n)}); fb.setupGlyf(gl); tab = fb.font['glyf']
     fb.setupHorizontalMetrics({n: (a, getattr(tab[n], 'xMin', 0) or 0) for n, (a, _) in met.items()}); fb.setupHorizontalHeader(ascent=952, descent=-213)
-    fam = 'TCEOS Sans'; fb.setupNameTable({'familyName': fam if peso == 400 else f'{fam} {nombre}', 'styleName': 'Regular', 'typographicFamily': fam, 'typographicSubfamily': nombre, 'uniqueFontIdentifier': f'TCEOSSans-{nombre}-1.0', 'fullName': f'{fam} {nombre}', 'psName': f'TCEOSSans-{nombre}', 'version': 'Version 1.000', 'copyright': 'TCEOS LABS'})
+    fam = 'TCEOS Sans'; fb.setupNameTable({'familyName': fam if peso == 400 else f'{fam} {nombre}', 'styleName': 'Regular', 'typographicFamily': fam, 'typographicSubfamily': nombre, 'uniqueFontIdentifier': f'TCEOSSans-{nombre}-1.0', 'fullName': f'{fam} {nombre}', 'psName': f'TCEOSSans-{nombre}', 'version': 'Version 1.000', 'copyright': 'Copyright 2026 TCEOS LABS (https://github.com/srsergi0/tceos-sans)', 'licenseDescription': 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org', 'licenseInfoURL': 'https://openfontlicense.org'})
     fb.setupOS2(usWeightClass=peso, sTypoAscender=952, sTypoDescender=-213, sTypoLineGap=28, usWinAscent=1000, usWinDescent=230, sxHeight=X, sCapHeight=CAP, version=4, fsSelection=0x40 | 0x80, achVendID='TCEO'); fb.setupPost(underlinePosition=-100, underlineThickness=round(H * .8))
     fam_ = lambda bs: ' '.join(sorted(n for n in f if any(n == b or (n.startswith(b) and n[len(b):] in ('acute', 'grave', 'circumflex', 'dieresis', 'tilde', 'ring', 'cedilla')) for b in bs.split())))
     pares = [('T', 'a c d e g o q s', -72), ('T', 'n m r u p z v w x y', -56), ('T', 'A', -62), ('T', 'period comma hyphen', -80), ('V W', 'A', -48), ('V W', 'a c d e g o q s', -30), ('V W', 'period comma', -76), ('Y', 'a c d e g o q s', -62), ('Y', 'A', -62), ('Y', 'n m r u p v w x z', -40), ('Y', 'period comma hyphen', -80), ('A', 'T Y', -62), ('A', 'V W', -48), ('A', 'v w y', -22), ('A', 'C G O Q', -14), ('L', 'T Y V', -76), ('L', 'W v w y', -40), ('P', 'A', -56), ('P', 'period comma', -100), ('P', 'a c d e g o q', -14), ('F', 'A', -48), ('F', 'period comma', -84), ('F', 'a e o', -14), ('R', 'T V W Y', -14), ('K', 'C G O Q', -22), ('K', 'v w y', -26), ('r', 'period comma', -60), ('r', 'a c d e g o q', -10), ('v w y', 'period comma', -54), ('v w y', 'a c d e g o q', -8), ('a c e o b p', 'v w y', -8), ('k', 'c d e g o q', -14), ('f', 'period comma', -30), ('O D Q', 'T V Y A X', -16), ('c e o b p', 'x', -8), ('x', 'c d e g o q', -10)]
     addOpenTypeFeaturesFromString(fb.font, 'languagesystem DFLT dflt; languagesystem latn dflt; feature kern {\n' + '\n'.join(f'enum pos [{fam_(a)}] [{fam_(b)}] {k};' if False else f'pos [{fam_(a)}] [{fam_(b)}] {k};\nsubtable;' for a, b, k in pares) + '\n} kern;')
     os.makedirs(SALIDA, exist_ok=True); fb.font.flavor = 'woff2'; r = os.path.join(SALIDA, f'tceos-sans-{peso}.woff2'); fb.save(r); return len(orden), os.path.getsize(r)
 if __name__ == '__main__':
-    for p in PESOS: print(p, *construye(p))
+    from fontTools.ttLib import TTFont
+    TTF = os.path.join(AQUI, '..', 'ttf')
+    for p in PESOS:
+        print(p, *construye(p))
+        # Los TTF son los mismos contornos sin comprimir: se leen del WOFF2 recién escrito y se guardan como TTF.
+        f = TTFont(os.path.join(SALIDA, f'tceos-sans-{p}.woff2')); f.flavor = None
+        os.makedirs(TTF, exist_ok=True); f.save(os.path.join(TTF, f'tceos-sans-{p}.ttf'))

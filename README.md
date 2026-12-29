@@ -104,7 +104,7 @@ Instala los archivos de `ttf/`:
 
 ## Construir los archivos
 
-`construccion/fuente.py` dibuja las letras y escribe los tres WOFF2 en `woff2/`. Cada letra se define por la línea central de sus trazos, y el peso decide el grosor.
+`construccion/fuente.py` dibuja las letras y escribe los tres WOFF2 en `woff2/` y los TTF en `ttf/`. Cada letra se define por la línea central de sus trazos, y el peso decide el grosor.
 
 ```bash
 pip install fonttools brotli scipy
@@ -121,8 +121,12 @@ python3 construccion/laminas.py
 
 ## Origen
 
-Las letras no proceden de otra tipografía: el programa las construye con sus propias definiciones de trazos. Los archivos no contienen ningún campo de licencia. Su campo de copyright dice `TCEOS LABS`.
+Las letras no proceden de otra tipografía: el programa las construye con sus propias definiciones de trazos. Los archivos llevan su copyright (`Copyright 2026 TCEOS LABS (https://github.com/srsergi0/tceos-sans)`) y la licencia SIL Open Font License 1.1 en la tabla `name`.
 
 ## Licencia
 
-**Por definir.** Todavía no se ha elegido una licencia para TCEOS Sans. Mientras tanto no se concede permiso para usar, copiar, modificar ni redistribuir la fuente más allá de leer este repositorio.
+TCEOS Sans se distribuye bajo la [SIL Open Font License 1.1](OFL.txt) (OFL). El texto íntegro está en [OFL.txt](OFL.txt).
+
+- Puedes usar, estudiar, modificar y redistribuir la fuente, también en trabajos comerciales.
+- No puedes vender la fuente por sí sola, como archivo o paquete suelto.
+- Las versiones modificadas siguen bajo la OFL: no pueden publicarse con otra licencia.
